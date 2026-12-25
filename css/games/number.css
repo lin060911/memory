@@ -1,0 +1,110 @@
+/* =============================================================
+ * 记忆力测试中心 memory-lab · 数字广度（number）
+ * 大数字显示 / 输入槽 / 屏幕键盘
+ * ============================================================= */
+
+.num-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 120px;
+  width: 100%;
+  margin: 12px 0 6px;
+  padding: 18px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid var(--border-subtle);
+}
+
+.num-answer {
+  font-family: var(--font-mono);
+  font-size: clamp(30px, 7vw, 52px);
+  font-weight: 800;
+  letter-spacing: .18em;
+  color: #ffe9a8;
+  text-shadow: 0 0 26px var(--accent-glow);
+  font-variant-numeric: tabular-nums;
+  animation: numIn .3s ease both;
+  word-break: break-all;
+  text-align: center;
+}
+@keyframes numIn {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.num-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+}
+.num-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(30px, 6vw, 44px);
+  height: clamp(40px, 8vw, 56px);
+  font-family: var(--font-mono);
+  font-size: clamp(19px, 4vw, 28px);
+  font-weight: 800;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid var(--border-medium);
+  border-radius: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.num-slot.is-filled { border-color: var(--accent-line); background: var(--accent-soft); }
+.num-slot.is-cursor { border-color: var(--color-accent); box-shadow: 0 0 12px var(--accent-glow); animation: slotBlink 1.1s ease-in-out infinite; }
+@keyframes slotBlink {
+  0%, 100% { box-shadow: 0 0 4px rgba(247, 201, 72, .15); }
+  50% { box-shadow: 0 0 14px rgba(247, 201, 72, .5); }
+}
+.num-slot.is-ok { border-color: var(--color-success); background: rgba(53, 227, 155, .16); color: var(--color-success); }
+.num-slot.is-bad { border-color: var(--color-error); background: rgba(255, 107, 107, .16); color: var(--color-error); }
+
+.num-yours { font-size: 13px; color: var(--color-neutral); font-family: var(--font-mono); letter-spacing: .1em; }
+
+/* 长数字串（>12 位）：槽位与字距收窄，避免过多换行 */
+.num-display.is-long .num-answer { font-size: clamp(19px, 4vw, 32px); letter-spacing: .07em; line-height: 1.5; }
+.num-display.is-long .num-slots { gap: 4px; }
+.num-display.is-long .num-slot {
+  width: clamp(15px, 3.4vw, 28px);
+  height: clamp(28px, 5.6vw, 42px);
+  font-size: clamp(13px, 2.8vw, 21px);
+  border-radius: 6px;
+}
+
+/* ---------------- 屏幕键盘 ---------------- */
+.num-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: min(86vw, 320px);
+  margin: 10px 0 4px;
+}
+.num-key {
+  padding: 13px 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background .12s, border-color .12s, transform .1s;
+}
+.num-key:hover { background: rgba(247, 201, 72, .14); border-color: var(--accent-line); }
+.num-key:active { transform: scale(.95); background: rgba(247, 201, 72, .24); }
+.num-key-fn { font-size: 16px; color: var(--color-neutral); font-family: var(--font-main); }
+.num-key-fn:hover { color: var(--color-text); }
+
+@media (max-width: 480px) {
+  .num-display { min-height: 96px; padding: 12px 8px; }
+  .num-slot { border-radius: 7px; }
+  .num-key { padding: 11px 0; font-size: 18px; }
+}

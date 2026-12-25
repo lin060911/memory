@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="数字广度 —— 闪现的数字串凭记忆输入，挑战你的言语工作记忆广度">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%94%A2%3C/text%3E%3C/svg%3E">
+  <title>数字广度 · 记忆力测试中心</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/common-games.css">
+  <link rel="stylesheet" href="../css/games/number.css">
+</head>
+<body>
+  <div class="title"><span class="title-icon">🔢</span><span class="title-text">数字广度</span></div>
+  <div class="subtitle">Number Memory</div>
+  <a class="home-link" href="../index.html">← 返回首页</a>
+
+  <div class="test-area">
+    <div id="gameContainer" class="game-container">
+      <div class="game-hud">
+        <span class="hud-item">第 <b id="hudLevel">1</b> 关</span>
+        <span class="hud-item"><b id="hudDigits">3</b> 位数字</span>
+        <span class="hud-item hud-lives" id="hudLives" title="剩余机会" aria-label="剩余机会"></span>
+      </div>
+
+      <div id="flowTip" class="flow-tip">点击「开始测试」，挑战你的数字广度</div>
+      <div id="numDisplay" class="num-display" aria-live="polite"></div>
+      <div id="progressText" class="progress"></div>
+      <div id="numPad" class="num-pad hidden" aria-label="数字键盘"></div>
+      <div id="feedbackText" class="feedback-text"></div>
+
+      <div class="action-bar">
+        <button id="btnStart" class="btn btn-success" type="button">▶ 开始测试</button>
+        <button id="btnRestart" class="btn btn-warning hidden" type="button">↻ 重新开始</button>
+      </div>
+
+      <div id="resultContainer" class="result-container hidden"></div>
+    </div>
+
+    <details id="ruleTip" class="rule-card">
+      <summary>规则说明</summary>
+      <div class="rule-body">
+        • <strong>玩法</strong>：一串数字闪现数秒后消失，凭记忆用键盘或屏幕按键输入<br>
+        • <strong>递进</strong>：3 位起步，每通过一关 +1 位，<strong>位数不封顶</strong>；每多 1 位多给 0.45 秒记忆时间（最长 15 秒，超过 16 位后显示自动缩排）<br>
+        • <strong>生命</strong>：输错扣一条命并逐位对照答案，同位数换新数字重来；三条命耗尽则测试结束<br>
+        • <strong>计分</strong>：成绩 = 完整通过的最大位数<br>
+        • <strong>快捷键</strong>：<kbd>0-9</kbd> 输入 · <kbd>⌫</kbd> 删除 · <kbd>Enter</kbd> 提交 · <kbd>空格</kbd> 开始 / 再来一局 · <kbd>M</kbd> 静音<br>
+        • <strong>评价</strong>：≤5 <span class="text-gray">D</span> | ≤7 <span class="text-red">C</span> | ≤9 <span class="text-blue">B</span> | ≤11 <span class="text-purple">A</span> | ≤13 <span class="text-orange">S</span> | ≤16 <span class="text-skyblue">S+</span> | ≤20 <span class="text-green">SS</span> | 21+ <span class="text-yellow">SSS</span><br>
+        <span class="grade-line">📚 范式对应韦氏智力量表的数字广度分测验与 Human Benchmark 的 Number Memory。跨语言研究显示中文人群数字广度平均约 8.8 位（英文约 6.9 位，Memory &amp; Cognition 2018），因此本站评级区间按中文常模上移。本测试是自我挑战与练习工具，<strong>不是智力测验，也不构成任何医学诊断</strong>。</span>
+      </div>
+    </details>
+  </div>
+
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div id="modalTitle" class="modal-title"></div>
+      <div id="modalBody" class="modal-body"></div>
+      <button class="btn btn-primary" type="button" onclick="closeModal()">了解</button>
+    </div>
+  </div>
+
+  <script src="../js/core.js"></script>
+  <script src="../js/manifest.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/games/number.js"></script>
+  <script src="../js/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+/* =============================================================
+ * 记忆力测试中心 memory-lab · 多模式共享组件（common-games）
+ * 文字色 / 隐藏 / 操作栏 / 画布基础（预留）
+ * 在 base.css 之后、各模式样式之前加载
+ * ============================================================= */
+
+/* ---------------- 文字色 ---------------- */
+.text-green { color: var(--color-success); }
+.text-red { color: var(--color-error); }
+.text-yellow { color: var(--color-accent); }
+.text-gray { color: #948d7a; }
+.text-blue { color: #6db3ff; }
+.text-purple { color: #cf6bff; }
+.text-skyblue { color: #8fd5ff; }
+.text-orange { color: var(--color-warning); }
+
+.hidden { display: none !important; }
+
+/* ---------------- 通用操作栏 ---------------- */
+.action-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* ---------------- 通用 HUD：关卡 / 生命 ---------------- */
+.game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.hud-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: var(--color-neutral);
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.hud-item b { color: var(--color-accent); font-size: 15px; font-weight: 800; }
+.hud-lives { gap: 5px; }
+.life-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-error);
+  box-shadow: 0 0 8px rgba(255, 107, 107, .55);
+  transition: background .25s, box-shadow .25s, transform .25s;
+}
+.life-dot.is-lost {
+  background: rgba(255, 255, 255, .14);
+  box-shadow: none;
+  transform: scale(.8);
+}
+
+/* ---------------- 结算评级 ---------------- */
+.result-grade { font-size: 18px; font-weight: 800; margin-top: 4px; }
+.grade-desc { margin-top: 2px; font-size: 14px; color: var(--color-neutral); }
+
+/* ---------------- 画布通用（预留） ---------------- */
+canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, .02);
+  border: 1px solid var(--border-subtle);
+}

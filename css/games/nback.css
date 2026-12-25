@@ -1,0 +1,59 @@
+/* =============================================================
+ * 记忆力测试中心 memory-lab · N-Back
+ * 3×3 位置流 / 匹配按钮
+ * ============================================================= */
+
+.nb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: min(80vw, 380px);
+  margin: 14px 0 8px;
+}
+
+.nb-cell {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .09);
+  transition: background .1s, border-color .1s, transform .1s, box-shadow .1s;
+}
+.nb-cell.is-lit {
+  background: var(--color-accent);
+  border-color: #ffe9a8;
+  box-shadow: 0 0 26px var(--accent-glow), inset 0 0 12px rgba(255, 255, 255, .35);
+  transform: scale(1.05);
+}
+
+.nb-match {
+  margin: 10px 0 4px;
+  padding: 16px 46px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  font-family: inherit;
+  color: var(--color-accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .12s, box-shadow .2s, background .2s, opacity .2s;
+}
+.nb-match small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: .65;
+}
+.nb-match:hover:not(:disabled) { background: rgba(247, 201, 72, .26); box-shadow: var(--shadow-glow); transform: translateY(-2px); }
+.nb-match:active:not(:disabled), .nb-match.is-pressed { transform: scale(.95); background: rgba(247, 201, 72, .34); }
+.nb-match:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+@media (max-width: 480px) {
+  .nb-grid { gap: 8px; width: 88vw; }
+  .nb-cell { border-radius: 12px; }
+  .nb-match { padding: 13px 34px; font-size: 17px; }
+}

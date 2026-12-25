@@ -1,0 +1,78 @@
+/* =============================================================
+ * 记忆力测试中心 memory-lab · 视觉矩阵（visual）
+ * 动态网格 / 闪现目标 / 任意顺序复现
+ * ============================================================= */
+
+.vis-grid {
+  display: grid;
+  gap: 8px;
+  width: min(86vw, 460px);
+  margin: 14px 0 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vis-cell {
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .08);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background .14s, border-color .14s, transform .12s, box-shadow .14s;
+}
+.vis-cell:hover { background: rgba(255, 255, 255, .1); transform: translateY(-1px); }
+.vis-grid.phase-memorize .vis-cell { cursor: default; }
+.vis-grid.phase-memorize .vis-cell:hover { background: rgba(255, 255, 255, .04); transform: none; }
+
+/* 闪现目标 */
+.vis-cell.is-target {
+  background: var(--color-accent);
+  border-color: #ffe9a8;
+  box-shadow: 0 0 20px var(--accent-glow);
+  animation: visPop .24s cubic-bezier(.2, .9, .3, 1.3) both;
+}
+@keyframes visPop {
+  from { opacity: 0; transform: scale(.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 正确点回 */
+.vis-cell.is-found {
+  background: rgba(53, 227, 155, .4);
+  border-color: var(--color-success);
+  box-shadow: 0 0 12px rgba(53, 227, 155, .3);
+  cursor: default;
+}
+
+/* 点错 */
+.vis-cell.is-wrong {
+  background: rgba(255, 107, 107, .45) !important;
+  border-color: var(--color-error) !important;
+  animation: visShake .4s ease both;
+}
+@keyframes visShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-3px); }
+}
+
+/* 揭示漏掉的目标 */
+.vis-cell.is-hint {
+  background: rgba(247, 201, 72, .3);
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.vis-grid.is-clear { animation: visPulse .5s ease both; }
+@keyframes visPulse {
+  0% { filter: brightness(1); }
+  35% { filter: brightness(1.4); }
+  100% { filter: brightness(1); }
+}
+
+@media (max-width: 480px) {
+  .vis-grid { gap: 5px; width: 94vw; }
+  .vis-cell { border-radius: 7px; }
+}

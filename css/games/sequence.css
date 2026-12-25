@@ -1,0 +1,82 @@
+/* =============================================================
+ * 记忆力测试中心 memory-lab · 序列记忆（sequence）
+ * 3×3 → 4×4 动态棋盘 / 亮起演示 / 复现反馈
+ * ============================================================= */
+
+.seq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: min(80vw, 380px);
+  margin: 14px 0 8px;
+  transition: width .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.seq-grid.is-4 {
+  width: min(92vw, 460px);
+  gap: 9px;
+}
+
+.seq-cell {
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .09);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background .12s, border-color .12s, transform .12s, box-shadow .12s;
+}
+.seq-grid.is-4 .seq-cell { border-radius: 13px; }
+.seq-cell:hover { background: rgba(255, 255, 255, .09); transform: translateY(-2px); }
+.seq-grid.phase-show .seq-cell { cursor: default; }
+.seq-grid.phase-show .seq-cell:hover { background: rgba(255, 255, 255, .045); transform: none; }
+
+/* 演示亮起 */
+.seq-cell.is-lit {
+  background: var(--color-accent);
+  border-color: #ffe9a8;
+  box-shadow: 0 0 26px var(--accent-glow), inset 0 0 12px rgba(255, 255, 255, .35);
+  transform: scale(1.05);
+}
+
+/* 复现正确 */
+.seq-cell.is-good {
+  background: rgba(53, 227, 155, .5);
+  border-color: var(--color-success);
+  box-shadow: 0 0 18px rgba(53, 227, 155, .4);
+}
+
+/* 点错 */
+.seq-cell.is-wrong {
+  background: rgba(255, 107, 107, .45) !important;
+  border-color: var(--color-error) !important;
+  animation: seqShake .4s ease both;
+}
+@keyframes seqShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+/* 揭示正确位置 */
+.seq-cell.is-hint {
+  border-color: var(--color-success) !important;
+  box-shadow: 0 0 16px rgba(53, 227, 155, .55);
+  background: rgba(53, 227, 155, .18);
+}
+
+.seq-grid.is-clear { animation: seqPulse .5s ease both; }
+@keyframes seqPulse {
+  0% { filter: brightness(1); }
+  35% { filter: brightness(1.4); }
+  100% { filter: brightness(1); }
+}
+
+@media (max-width: 480px) {
+  .seq-grid { gap: 8px; width: 88vw; }
+  .seq-grid.is-4 { gap: 6px; width: 94vw; }
+  .seq-cell { border-radius: 12px; }
+  .seq-grid.is-4 .seq-cell { border-radius: 9px; }
+}

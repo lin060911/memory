@@ -1,0 +1,161 @@
+/* =============================================================
+ * 记忆力测试中心 memory-lab · 黑猩猩测试（chimp）
+ * HUD / 8×5 网格 / 数字块 / 遮蔽块 / 正误反馈动效
+ * ============================================================= */
+
+/* ---------------- HUD：关卡 / 生命 / 进度 ---------------- */
+.chimp-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.hud-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: var(--color-neutral);
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.hud-item b { color: var(--color-accent); font-size: 15px; font-weight: 800; }
+.hud-lives { gap: 5px; }
+.life-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-error);
+  box-shadow: 0 0 8px rgba(255, 107, 107, .55);
+  transition: background .25s, box-shadow .25s, transform .25s;
+}
+.life-dot.is-lost {
+  background: rgba(255, 255, 255, .14);
+  box-shadow: none;
+  transform: scale(.8);
+}
+
+/* ---------------- 网格 ---------------- */
+.chimp-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  width: min(92vw, 470px);
+  margin: 12px 0 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chimp-cell {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-family: inherit;
+  font-size: clamp(15px, 3.4vw, 24px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: 9px;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: background .15s, border-color .15s, transform .12s, opacity .2s;
+}
+
+/* 数字可见 */
+.chimp-cell.is-num {
+  color: #ffe9a8;
+  background: rgba(247, 201, 72, .16);
+  border-color: var(--accent-line);
+  cursor: pointer;
+  animation: numPop .28s cubic-bezier(.2, .9, .3, 1.3) both;
+}
+.chimp-cell.is-num:hover { background: rgba(247, 201, 72, .28); transform: translateY(-1px); }
+
+/* 记忆阶段：只有「1」可点，给它一点呼吸光提示 */
+.chimp-grid.phase-memorize .chimp-cell.is-num:not(.is-first) { cursor: default; }
+.chimp-grid.phase-memorize .chimp-cell.is-num:not(.is-first):hover { background: rgba(247, 201, 72, .16); transform: none; }
+.chimp-cell.is-first { animation: numPop .28s cubic-bezier(.2, .9, .3, 1.3) both, firstBreath 1.6s ease-in-out .3s infinite; }
+@keyframes firstBreath {
+  0%, 100% { box-shadow: 0 0 0 rgba(247, 201, 72, 0); }
+  50% { box-shadow: 0 0 16px rgba(247, 201, 72, .5); }
+}
+@keyframes numPop {
+  from { opacity: 0; transform: scale(.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 遮蔽块（点 1 之后） */
+.chimp-cell.is-masked {
+  color: transparent;
+  background: #e9e4d4;
+  border-color: #f5f0e0;
+  cursor: pointer;
+  animation: maskFlip .22s ease both;
+}
+.chimp-cell.is-masked:hover { background: #fffbe8; transform: translateY(-1px); }
+@keyframes maskFlip {
+  from { transform: rotateX(70deg); opacity: .4; }
+  to { transform: rotateX(0); opacity: 1; }
+}
+
+/* 已正确点掉 */
+.chimp-cell.is-cleared {
+  color: transparent;
+  background: rgba(53, 227, 155, .07);
+  border-color: rgba(53, 227, 155, .22);
+  cursor: default;
+  opacity: .55;
+  transform: scale(.92);
+}
+
+/* 点错：红闪 + 抖动 */
+.chimp-cell.is-wrong {
+  background: rgba(255, 107, 107, .4) !important;
+  border-color: var(--color-error) !important;
+  animation: wrongShake .4s ease both;
+}
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-3px); }
+}
+
+/* 失误后揭示正确答案位置 */
+.chimp-cell.is-hint {
+  border-color: var(--color-success) !important;
+  box-shadow: 0 0 12px rgba(53, 227, 155, .5);
+}
+
+/* 整关通过时的网格脉冲 */
+.chimp-grid.is-clear { animation: gridPulse .5s ease both; }
+@keyframes gridPulse {
+  0% { filter: brightness(1); }
+  35% { filter: brightness(1.35); }
+  100% { filter: brightness(1); }
+}
+
+/* ---------------- 结算补充 ---------------- */
+.grade-desc { margin-top: 2px; font-size: 14px; color: var(--color-neutral); }
+.result-grade { font-size: 18px; font-weight: 800; margin-top: 4px; }
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 480px) {
+  .chimp-grid { gap: 4px; width: 96vw; }
+  .chimp-cell { border-radius: 6px; }
+  .chimp-hud { gap: 8px 10px; }
+  .hud-item { padding: 4px 10px; font-size: 12px; }
+}
