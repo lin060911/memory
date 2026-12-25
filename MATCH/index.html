@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="翻牌配对 —— 五副牌 6→8→10→12→15 对递进连战，每副设有翻牌次数上限，超限扣命重发，用最少翻牌通关">
+  <meta name="description" content="翻牌配对：五副牌连战，每副有翻牌上限，用最少翻牌通关。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E">
   <title>翻牌配对 · 记忆力测试中心</title>
   <link rel="stylesheet" href="../css/base.css">
@@ -26,7 +26,7 @@
         <span class="hud-item hud-lives" id="hudLives" title="剩余机会" aria-label="剩余机会"></span>
       </div>
 
-      <div id="flowTip" class="flow-tip">点击「开始测试」，挑战你的翻牌记忆</div>
+      <div id="flowTip" class="flow-tip">点「开始测试」，翻牌找对子</div>
       <div id="matchGrid" class="match-grid" aria-label="翻牌牌桌"></div>
       <div id="progressText" class="progress"></div>
       <div id="feedbackText" class="feedback-text"></div>
@@ -42,13 +42,13 @@
     <details id="ruleTip" class="rule-card">
       <summary>规则说明</summary>
       <div class="rule-body">
-        • <strong>玩法</strong>：每次翻开两张牌，图案相同则配对成功保持翻开，不同则翻回——记住每张牌的位置<br>
-        • <strong>五副递进</strong>：6 对 (4×3) → 8 对 (4×4) → 10 对 (5×4) → 12 对 (6×4) → 15 对 (6×5)，全部清空即通关<br>
-        • <strong>次数上限</strong>：每副牌的翻牌上限 = 对数 × 3（依次 18 / 24 / 30 / 36 / 45 次）；本副达到上限仍未清空则<strong>扣一命并重新发这一副</strong>（新洗牌，累计翻牌数保留）；三条命耗尽则测试结束<br>
-        • <strong>计分</strong>：成绩 = 打完五副的<strong>总翻牌次数</strong>，越少越强（理论最少 102 次）；<strong>只有完整打完五副才计入最佳成绩与评级</strong><br>
+        • <strong>玩法</strong>：每次翻两张，同图配对；记住牌的位置<br>
+        • <strong>五副连战</strong>：6 → 8 → 10 → 12 → 15 对（4×3 到 6×5）<br>
+        • <strong>翻牌上限</strong>：每副限 对数×3 次（18/24/30/36/45）；<strong>超限扣 1 命并重发本副</strong>，3 命耗尽结束<br>
+        • <strong>计分</strong>：成绩 = 五副总翻牌数，越少越好（最少 102）；<strong>打完五副才计成绩</strong><br>
         • <strong>快捷键</strong>：<kbd>空格</kbd> 开始 / 再来一局 · <kbd>M</kbd> 静音 · <kbd>Esc</kbd> 关闭弹窗<br>
         • <strong>评价</strong>：≤110 <span class="text-skyblue">S+</span> | ≤120 <span class="text-orange">S</span> | ≤132 <span class="text-purple">A</span> | ≤148 <span class="text-blue">B</span> | ≤170 <span class="text-red">C</span> | 171+ <span class="text-gray">D</span><br>
-        <span class="grade-line">📚 经典 Concentration 纸牌游戏，对应 Lumosity 的 Memory Match 范式，测量视空间位置记忆与搜索策略；次数上限逼迫你一次记住，而不是无限试错。本测试是自我挑战与练习工具，<strong>不是智力测验，也不构成任何医学诊断</strong>。</span>
+        <span class="grade-line">📚 对应经典 Concentration 与 Lumosity Memory Match。仅供自测练习，非智力测验，不构成医学诊断。</span>
       </div>
     </details>
   </div>
@@ -57,7 +57,7 @@
     <div class="modal-box">
       <div id="modalTitle" class="modal-title"></div>
       <div id="modalBody" class="modal-body"></div>
-      <button class="btn btn-primary" type="button" onclick="closeModal()">了解</button>
+      <button class="btn btn-primary" type="button" onclick="closeModal()">关闭</button>
     </div>
   </div>
 

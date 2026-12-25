@@ -178,12 +178,12 @@
     [Infinity, 'S+', 'text-skyblue'],
   ];
   const GRADE_DESC = {
-    'D': '热身起步，再来一次',
+    'D': '再试一次',
     'C': '初窥门径',
     'B': '稳定发挥',
-    'A': '出色的言语识别记忆',
+    'A': '表现出色',
     'S': '优秀水平',
-    'S+': '顶尖表现，过词不忘',
+    'S+': '过词不忘',
   };
 
   const tracker = createTracker('verbal', { format: v => v + ' 词' });
@@ -236,8 +236,8 @@
     setText('feedbackText', '');
     setButtons(true);
     updateHud();
-    tip('这个词之前出现过吗？');
-    setText('progressText', `已出现 ${seen.length} 个不同的词`);
+    tip('之前见过这个词吗？');
+    setText('progressText', `已出现 ${seen.length} 个词`);
   }
 
   function answer(guessSeen) {
@@ -249,15 +249,15 @@
     if (correct) {
       score++;
       sfx.step(Math.min(1, score / 40));
-      if (fb) { fb.textContent = '✓ 判断正确'; fb.className = 'feedback-text text-green'; }
+      if (fb) { fb.textContent = '✓ 答对'; fb.className = 'feedback-text text-green'; }
       updateHud();
       later(nextTrial, GOOD_MS);
     } else {
       strikes++;
       sfx.miss();
       buzz(60);
-      const truth = current.isNew ? '这是第一次出现的新词' : '这个词之前出现过';
-      if (fb) { fb.textContent = `✗ 判断错误 · ${truth}`; fb.className = 'feedback-text text-red'; }
+      const truth = current.isNew ? '新词' : '之前出现过';
+      if (fb) { fb.textContent = `✗ 答错 · ${truth}`; fb.className = 'feedback-text text-red'; }
       updateHud();
       if (strikes >= MAX_STRIKES) later(gameOver, BAD_MS);
       else later(nextTrial, BAD_MS);
@@ -276,13 +276,13 @@
     const desc = score === 0 ? '还没答对一词，再试一次' : GRADE_DESC[g.label];
 
     modal(tracker.newRecord ? '🏆 新纪录！' : '📖 测试结束', `
-      <div>累计答对词数</div>
+      <div>累计答对</div>
       <div class="final-score"><span class="big">${score}</span><span class="unit">词</span></div>
       <div class="result-grade ${g.colorClass}">${g.label} · ${desc}</div>
       ${tracker.summary()}
       ${statsHtml('本局统计', [
-        { label: '判断正确率', value: acc },
-        { label: '总试次', value: String(trials) },
+        { label: '正确率', value: acc },
+        { label: '试次', value: String(trials) },
         { label: '失误', value: strikes + ' / ' + MAX_STRIKES, cls: 'best' },
       ])}
       <div class="modal-actions">
@@ -295,7 +295,7 @@
     hide('btnRestart');
     hide('verbalActions');
     setText('wordDisplay', '📖');
-    tip('点击「再来一局」重新挑战');
+    tip('点「再来一局」再战');
   }
 
   /* ---------------- 开始 ---------------- */
@@ -336,7 +336,7 @@
         start();
       }
     });
-    tip('点击「开始测试」，挑战你的词汇记忆');
+    tip('点「开始测试」，判断词语是否见过');
   }
 
   global.restartVerbal = start;

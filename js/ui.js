@@ -53,7 +53,7 @@
         const chips = [];
         if (t.newRecord) chips.push('<span class="meta-chip is-record">🏆 新纪录！</span>');
         if (t.best !== null && (t.count > 1 || hadSaved)) chips.push(`<span class="meta-chip">最佳 ${fmt(t.best)}</span>`);
-        if (t.count > 1) chips.push(`<span class="meta-chip">本局均值 ${fmt(t.avg)}</span>`);
+        if (t.count > 1) chips.push(`<span class="meta-chip">场均 ${fmt(t.avg)}</span>`);
         return chips.length ? `<div class="meta-row">${chips.join('')}</div>` : '';
       },
     };

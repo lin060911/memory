@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="N-Back —— 当前项与 N 步之前相同就按键，自适应难度的工作记忆硬核挑战">
+  <meta name="description" content="N-Back：当前位置与 N 步前相同就按匹配，难度自适应。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%E2%9A%99%EF%B8%8F%3C/text%3E%3C/svg%3E">
   <title>N-Back · 记忆力测试中心</title>
   <link rel="stylesheet" href="../css/base.css">
@@ -23,7 +23,7 @@
         <span class="hud-item hud-lives" id="hudLives" title="剩余机会" aria-label="剩余机会"></span>
       </div>
 
-      <div id="flowTip" class="flow-tip">点击「开始测试」，挑战你的工作记忆</div>
+      <div id="flowTip" class="flow-tip">点「开始测试」，判断与 N 步前是否相同</div>
       <div id="nbGrid" class="nb-grid" aria-label="N-Back 位置网格"></div>
       <div id="progressText" class="progress"></div>
 
@@ -42,13 +42,13 @@
     <details id="ruleTip" class="rule-card">
       <summary>规则说明</summary>
       <div class="rule-body">
-        • <strong>玩法</strong>：方块逐个亮起，<strong>当前位置与 N 步之前相同</strong>时立刻按「匹配」（或空格）；不同则不要按<br>
-        • <strong>节奏</strong>：每块 20 个计分试次（开头有 N 个热身），每个位置停留约 2.4 秒，每试次只记第一次按键<br>
-        • <strong>自适应</strong>：正确率 ≥80% 晋级 N+1；&lt;50% 扣一命；50%~80% 原地再练一块；三条命耗尽结束<br>
-        • <strong>计分</strong>：成绩 = 通过的最高 N；通过 5-back 即通关<br>
+        • <strong>玩法</strong>：方块逐个亮起；与 <strong>N 步前位置相同</strong>就按「匹配」（空格），不同不按<br>
+        • <strong>节奏</strong>：每块 20 试次（前 N 个热身），每 2.4 秒 1 个，只记第一次按键<br>
+        • <strong>自适应</strong>：正确率 ≥80% 晋级，&lt;50% 扣 1 命，其余重来；3 命耗尽结束<br>
+        • <strong>计分</strong>：成绩 = 通过的最高 N；通过 5-back 通关<br>
         • <strong>快捷键</strong>：<kbd>空格</kbd> 匹配 / 开始 · <kbd>M</kbd> 静音 · <kbd>Esc</kbd> 关闭弹窗<br>
         • <strong>评价</strong>：0 <span class="text-gray">D</span> | 1 <span class="text-red">C</span> | 2 <span class="text-blue">B</span> | 3 <span class="text-purple">A</span> | 4 <span class="text-orange">S</span> | 5 <span class="text-skyblue">S+</span><br>
-        <span class="grade-line">📚 N-Back 由 Kirchner（1958）提出，是认知科学测量工作记忆的标准范式；2-back 以上对多数人有明显挑战。本测试是自我挑战与练习工具，<strong>不是智力测验，也不构成任何医学诊断</strong>，亦不承诺任何「提升智力」效果。</span>
+        <span class="grade-line">📚 Kirchner（1958）n-back 范式。仅供自测练习，非智力测验，不构成医学诊断，也不承诺提升智力。</span>
       </div>
     </details>
   </div>
@@ -57,7 +57,7 @@
     <div class="modal-box">
       <div id="modalTitle" class="modal-title"></div>
       <div id="modalBody" class="modal-body"></div>
-      <button class="btn btn-primary" type="button" onclick="closeModal()">了解</button>
+      <button class="btn btn-primary" type="button" onclick="closeModal()">关闭</button>
     </div>
   </div>
 

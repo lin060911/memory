@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="数字广度 —— 闪现的数字串凭记忆输入，挑战你的言语工作记忆广度">
+  <meta name="description" content="数字广度：记住闪现的数字串并输入，位数不封顶。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%94%A2%3C/text%3E%3C/svg%3E">
   <title>数字广度 · 记忆力测试中心</title>
   <link rel="stylesheet" href="../css/base.css">
@@ -23,7 +23,7 @@
         <span class="hud-item hud-lives" id="hudLives" title="剩余机会" aria-label="剩余机会"></span>
       </div>
 
-      <div id="flowTip" class="flow-tip">点击「开始测试」，挑战你的数字广度</div>
+      <div id="flowTip" class="flow-tip">点「开始测试」，记住闪现的数字</div>
       <div id="numDisplay" class="num-display" aria-live="polite"></div>
       <div id="progressText" class="progress"></div>
       <div id="numPad" class="num-pad hidden" aria-label="数字键盘"></div>
@@ -40,13 +40,13 @@
     <details id="ruleTip" class="rule-card">
       <summary>规则说明</summary>
       <div class="rule-body">
-        • <strong>玩法</strong>：一串数字闪现数秒后消失，凭记忆用键盘或屏幕按键输入<br>
-        • <strong>递进</strong>：3 位起步，每通过一关 +1 位，<strong>位数不封顶</strong>；每多 1 位多给 0.45 秒记忆时间（最长 15 秒，超过 16 位后显示自动缩排）<br>
-        • <strong>生命</strong>：输错扣一条命并逐位对照答案，同位数换新数字重来；三条命耗尽则测试结束<br>
-        • <strong>计分</strong>：成绩 = 完整通过的最大位数<br>
+        • <strong>玩法</strong>：数字串闪现后消失，凭记忆输入（键盘或屏幕键盘）<br>
+        • <strong>递进</strong>：3 位起步，每过一关 +1，<strong>不封顶</strong>；每多 1 位多记 0.45 秒（最长 15 秒）<br>
+        • <strong>失误</strong>：输错扣 1 命并逐位对照答案，3 命耗尽结束<br>
+        • <strong>计分</strong>：成绩 = 通过的最大位数<br>
         • <strong>快捷键</strong>：<kbd>0-9</kbd> 输入 · <kbd>⌫</kbd> 删除 · <kbd>Enter</kbd> 提交 · <kbd>空格</kbd> 开始 / 再来一局 · <kbd>M</kbd> 静音<br>
         • <strong>评价</strong>：≤5 <span class="text-gray">D</span> | ≤7 <span class="text-red">C</span> | ≤9 <span class="text-blue">B</span> | ≤11 <span class="text-purple">A</span> | ≤13 <span class="text-orange">S</span> | ≤16 <span class="text-skyblue">S+</span> | ≤20 <span class="text-green">SS</span> | 21+ <span class="text-yellow">SSS</span><br>
-        <span class="grade-line">📚 范式对应韦氏智力量表的数字广度分测验与 Human Benchmark 的 Number Memory。跨语言研究显示中文人群数字广度平均约 8.8 位（英文约 6.9 位，Memory &amp; Cognition 2018），因此本站评级区间按中文常模上移。本测试是自我挑战与练习工具，<strong>不是智力测验，也不构成任何医学诊断</strong>。</span>
+        <span class="grade-line">📚 对应韦氏数字广度测验；中文人群平均约 8.8 位，评级据此上移。仅供自测练习，非智力测验，不构成医学诊断。</span>
       </div>
     </details>
   </div>
@@ -55,7 +55,7 @@
     <div class="modal-box">
       <div id="modalTitle" class="modal-title"></div>
       <div id="modalBody" class="modal-body"></div>
-      <button class="btn btn-primary" type="button" onclick="closeModal()">了解</button>
+      <button class="btn btn-primary" type="button" onclick="closeModal()">关闭</button>
     </div>
   </div>
 

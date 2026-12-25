@@ -43,12 +43,12 @@
     [Infinity, 'D', 'text-gray'],
   ];
   const GRADE_DESC = {
-    'S+': '近乎完美，几乎不浪费一次翻牌',
+    'S+': '近乎完美',
     'S': '优秀水平',
-    'A': '出色的位置记忆',
+    'A': '表现出色',
     'B': '稳定发挥',
     'C': '初窥门径',
-    'D': '多练几局，记住翻过的牌',
+    'D': '再试一次',
   };
 
   const tracker = createTracker('match', { lowerIsBetter: true, format: v => v + ' 次' });
@@ -123,7 +123,7 @@
     state = 'play';
     buildBoard();
     const cfg = ROUNDS[roundIdx];
-    tip(`第 ${roundIdx + 1} 副 · ${cfg.pairs} 对 · 翻牌上限 ${limitFor(cfg)} 次`);
+    tip(`第 ${roundIdx + 1} 副 · ${cfg.pairs} 对 · 上限 ${limitFor(cfg)} 次`);
     setText('progressText', '');
     clockTimer = setInterval(updateClock, 1000);
     updateClock();
@@ -175,12 +175,12 @@
     sfx.win();
     grid.classList.add('is-clear');
     if (roundIdx >= ROUNDS.length - 1) {
-      tip(`全部 ${ROUNDS.length} 副完成！总翻牌 ${totalFlips} 次`);
+      tip(`全部 ${ROUNDS.length} 副完成 · 共 ${totalFlips} 次`);
       later(gameOver, 900);
       return;
     }
     const next = ROUNDS[roundIdx + 1];
-    tip(`第 ${roundIdx + 1} 副完成（${spent[roundIdx]} 次）→ 下一副 ${next.pairs} 对`);
+    tip(`第 ${roundIdx + 1} 副完成 · 下一副 ${next.pairs} 对`);
     later(() => {
       roundIdx++;
       newRound();
@@ -200,10 +200,10 @@
     const limit = limitFor(ROUNDS[roundIdx]);
     setText('progressText', '');
     if (strikes >= MAX_STRIKES) {
-      tip(`超出翻牌上限 ${limit} 次 · 三次失误，测试结束`);
+      tip(`超上限 ${limit} 次 · 失误 3 次，结束`);
       later(gameOver, 1300);
     } else {
-      tip(`超出翻牌上限 ${limit} 次！扣一命，重新发这一副（还剩 ${MAX_STRIKES - strikes} 次机会）`);
+      tip(`超上限 ${limit} 次！扣 1 命，重发本副（剩 ${MAX_STRIKES - strikes} 次机会）`);
       later(newRound, FAIL_MS);
     }
   }
@@ -220,19 +220,19 @@
     sfx.grade(g.label);
     const secs = startTime ? Math.round((performance.now() - startTime) / 1000) : 0;
     const timeStr = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
-    const desc = completed ? GRADE_DESC[g.label] : '未完成全部 5 副，本局不计入最佳成绩';
+    const desc = completed ? GRADE_DESC[g.label] : '未打完 5 副，不计成绩';
     const title = completed ? (tracker.newRecord ? '🏆 新纪录！' : '🃏 全部完成') : '🃏 测试结束';
     const eff = score > 0 ? Math.round(PERFECT / score * 100) + '%' : '—';
 
     modal(title, `
-      <div>总翻牌次数（五副理论最少 ${PERFECT} 次）</div>
+      <div>总翻牌次数 · 最少 ${PERFECT}</div>
       <div class="final-score"><span class="big">${score}</span><span class="unit">次</span></div>
       <div class="result-grade ${g.colorClass}">${g.label} · ${desc}</div>
       ${completed ? tracker.summary() : ''}
       ${statsHtml('本局统计', [
         { label: '完成副数', value: roundsCleared + ' / ' + ROUNDS.length, cls: completed ? 'best' : '' },
-        { label: '总用时', value: timeStr },
-        { label: '翻牌效率', value: eff },
+        { label: '用时', value: timeStr },
+        { label: '效率', value: eff },
         { label: '失误', value: strikes + ' / ' + MAX_STRIKES },
       ])}
       <div class="modal-actions">
@@ -243,7 +243,7 @@
     show('btnStart');
     setText('btnStart', '↻ 再来一局');
     hide('btnRestart');
-    tip('点击「再来一局」重新挑战');
+    tip('点「再来一局」再战');
   }
 
   /* ---------------- 开始 ---------------- */
@@ -282,7 +282,7 @@
         start();
       }
     });
-    tip('点击「开始测试」，挑战你的翻牌记忆');
+    tip('点「开始测试」，翻牌找对子');
   }
 
   global.restartMatch = start;

@@ -17,37 +17,37 @@
   const TESTS = [
     {
       id: 'chimp', dir: 'CHIMP', icon: '🐵', title: '黑猩猩测试',
-      desc: '限时记住数字位置，隐藏后按序点回',
+      desc: '限时记数字，按序点回',
       best: [{ key: 'chimp', label: '最佳 ', fmt: v => v + ' 个数字' }],
     },
     {
       id: 'number', dir: 'NUMBER', icon: '🔢', title: '数字广度',
-      desc: '闪现的数字串，凭记忆输入',
+      desc: '记住闪现的数字串',
       best: [{ key: 'number', label: '最佳 ', fmt: v => v + ' 位' }],
     },
     {
       id: 'sequence', dir: 'SEQUENCE', icon: '🔁', title: '序列记忆',
-      desc: '方块依次亮起，复现点亮顺序',
+      desc: '复现方块亮起的顺序',
       best: [{ key: 'sequence', label: '最佳 ', fmt: v => v + ' 步' }],
     },
     {
       id: 'visual', dir: 'VISUAL', icon: '🧩', title: '视觉矩阵',
-      desc: '记住闪现的方块位置，任意顺序点回',
+      desc: '记住闪现的方块位置',
       best: [{ key: 'visual', label: '最佳 ', fmt: v => v + ' 格' }],
     },
     {
       id: 'verbal', dir: 'VERBAL', icon: '📖', title: '词汇记忆',
-      desc: '判断词语「见过 / 新词」',
+      desc: '判断词语见过还是新词',
       best: [{ key: 'verbal', label: '最佳 ', fmt: v => v + ' 词' }],
     },
     {
       id: 'match', dir: 'MATCH', icon: '🃏', title: '翻牌配对',
-      desc: '翻牌找对子，清空整副牌面',
+      desc: '翻牌找对子，五副连战',
       best: [{ key: 'match', label: '最佳 ', fmt: v => v + ' 次翻牌' }],
     },
     {
       id: 'nback', dir: 'NBACK', icon: '⚙️', title: 'N-Back',
-      desc: '当前项与 N 步之前相同就按键',
+      desc: '与 N 步前相同就按键',
       best: [{ key: 'nback', label: '最佳 ', fmt: v => v + '-back' }],
     },
   ];
@@ -101,7 +101,7 @@
     if (clearBtn && !clearBtn._bound) {
       clearBtn._bound = true;
       G.on(clearBtn, 'click', () => {
-        if (!global.confirm('确定要清空保存在本机的所有最佳成绩吗？')) return;
+        if (!global.confirm('清空本机所有最佳成绩？')) return;
         TESTS.forEach(test => (test.best || []).forEach(entry => G.store.remove('best.' + entry.key)));
         renderHome();
         clearBtn.textContent = '已清空 ✓';

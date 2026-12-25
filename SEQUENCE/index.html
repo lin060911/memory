@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="序列记忆 —— 方块依次亮起，凭记忆复现点亮顺序；9 步起切换 4×4 棋盘，挑战最长 20 步">
+  <meta name="description" content="序列记忆：记住方块亮起的顺序并复现，9 步起换 4×4 棋盘。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%94%81%3C/text%3E%3C/svg%3E">
   <title>序列记忆 · 记忆力测试中心</title>
   <link rel="stylesheet" href="../css/base.css">
@@ -24,7 +24,7 @@
         <span class="hud-item hud-lives" id="hudLives" title="剩余机会" aria-label="剩余机会"></span>
       </div>
 
-      <div id="flowTip" class="flow-tip">点击「开始测试」，挑战你的序列记忆</div>
+      <div id="flowTip" class="flow-tip">点「开始测试」，记住亮起的顺序</div>
       <div id="seqGrid" class="seq-grid" aria-label="序列方块"></div>
       <div id="progressText" class="progress"></div>
       <div id="feedbackText" class="feedback-text"></div>
@@ -40,13 +40,13 @@
     <details id="ruleTip" class="rule-card">
       <summary>规则说明</summary>
       <div class="rule-body">
-        • <strong>玩法</strong>：方块会按随机顺序逐个亮起，看清后按<strong>原顺序</strong>依次点回<br>
-        • <strong>递进</strong>：序列从 1 步起步，每通过一关 +1 步；<strong>1~8 步用 3×3 棋盘，第 9 步起升级 4×4 棋盘（16 格）</strong>，最长 20 步——通过 20 步即通关；关卡越高亮起越快<br>
-        • <strong>生命</strong>：点错一次扣一条命并揭示正确位置，同长度换新序列重来；三条命耗尽则测试结束<br>
-        • <strong>计分</strong>：成绩 = 完整复现的最长序列步数<br>
+        • <strong>玩法</strong>：方块依次亮起，凭记忆按<strong>原顺序</strong>点回<br>
+        • <strong>递进</strong>：1 步起步，每过一关 +1；1～8 步用 3×3，9 步起换 4×4，最长 20 步（通过即通关）；关卡越高亮得越快<br>
+        • <strong>失误</strong>：点错扣 1 命并标出正确位置，3 命耗尽结束<br>
+        • <strong>计分</strong>：成绩 = 最长复现步数<br>
         • <strong>快捷键</strong>：<kbd>空格</kbd> 开始 / 再来一局 · <kbd>M</kbd> 静音 · <kbd>Esc</kbd> 关闭弹窗<br>
         • <strong>评价</strong>：≤4 <span class="text-gray">D</span> | ≤6 <span class="text-red">C</span> | ≤8 <span class="text-blue">B</span> | ≤10 <span class="text-purple">A</span> | ≤13 <span class="text-orange">S</span> | ≤16 <span class="text-skyblue">S+</span> | ≤19 <span class="text-green">SS</span> | 20 <span class="text-yellow">SSS</span><br>
-        <span class="grade-line">📚 范式对应 Corsi 方块敲击任务（1972）与 Human Benchmark 的 Sequence Memory，测量视空间序列工作记忆。本测试是自我挑战与练习工具，<strong>不是智力测验，也不构成任何医学诊断</strong>；成绩会随睡眠、专注度波动，更适合和自己比。</span>
+        <span class="grade-line">📚 对应 Corsi 方块任务（1972）与 Human Benchmark Sequence。仅供自测练习，非智力测验，不构成医学诊断。</span>
       </div>
     </details>
   </div>
@@ -55,7 +55,7 @@
     <div class="modal-box">
       <div id="modalTitle" class="modal-title"></div>
       <div id="modalBody" class="modal-body"></div>
-      <button class="btn btn-primary" type="button" onclick="closeModal()">了解</button>
+      <button class="btn btn-primary" type="button" onclick="closeModal()">关闭</button>
     </div>
   </div>
 

@@ -51,7 +51,7 @@
     function renderBtn() {
       if (!btn) return;
       btn.textContent = muted ? '🔇' : '🔊';
-      btn.title = muted ? '音效已关闭（M）' : '音效已开启（M）';
+      btn.title = muted ? '音效：关（M）' : '音效：开（M）';
       btn.setAttribute('aria-pressed', muted ? 'false' : 'true');
       btn.classList.toggle('is-muted', muted);
     }

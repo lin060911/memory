@@ -31,14 +31,14 @@
     [Infinity, 'SSS', 'text-yellow'],
   ];
   const GRADE_DESC = {
-    'D': '热身起步，再来一次',
+    'D': '再试一次',
     'C': '初窥门径',
     'B': '稳定发挥',
-    'A': '出色的序列工作记忆',
+    'A': '表现出色',
     'S': '优秀水平',
-    'S+': '卓越表现，过目不忘',
-    'SS': '顶尖水平，4×4 也难不倒你',
-    'SSS': '通关全部 20 步！',
+    'S+': '过目不忘',
+    'SS': '4×4 也稳',
+    'SSS': '20 步通关',
   };
 
   const tracker = createTracker('sequence', { format: v => v + ' 步' });
@@ -114,8 +114,8 @@
     seq = genSeq(len, gridSize * gridSize);
     cells.forEach(c => { c.className = 'seq-cell'; });
     grid.classList.add('phase-show');
-    tip('观察亮起顺序…');
-    setText('progressText', `序列长度 ${len}`);
+    tip('看清亮起顺序');
+    setText('progressText', `长度 ${len}`);
     updateHud();
 
     const litMs = clamp(520 - len * 10, 280, 520);
@@ -132,7 +132,7 @@
       state = 'input';
       grid.classList.remove('phase-show');
       inputStart = performance.now();
-      tip('按刚才的顺序点击方块');
+      tip('按原顺序点回');
       setText('progressText', `已点 0 / ${len}`);
     }, startDelay + seq.length * (litMs + gapMs) + 120);
   }
@@ -164,15 +164,15 @@
     later(() => grid.classList.remove('is-clear'), 520);
 
     if (len >= MAX_LEN) {
-      tip(`通过 ${MAX_LEN} 步，通关！！`);
+      tip(`完成 ${MAX_LEN} 步，通关！`);
       setText('progressText', '');
       later(gameOver, 900);
       return;
     }
     const next = len + 1;
     tip(next === SWITCH_LEN
-      ? `通过！下一关 ${next} 步，棋盘升级为 4×4`
-      : `通过！下一关序列 ${next} 步`);
+      ? `通过！下一关 ${next} 步 · 换 4×4`
+      : `通过！下一关 ${next} 步`);
     setText('progressText', '');
     len = next;
     updateHud();
@@ -189,10 +189,10 @@
     updateHud();
     setText('progressText', '');
     if (strikes >= MAX_STRIKES) {
-      tip('三次失误，测试结束');
+      tip('失误 3 次，测试结束');
       later(gameOver, REVEAL_MS);
     } else {
-      tip(`点错了！还剩 ${MAX_STRIKES - strikes} 次机会，同长度新序列`);
+      tip(`点错了 · 还剩 ${MAX_STRIKES - strikes} 次机会`);
       later(newRound, REVEAL_MS);
     }
   }
@@ -207,17 +207,17 @@
     sfx.grade(g.label);
     const avgInput = inputCount ? (inputTotal / inputCount / 1000).toFixed(1) + 's' : '—';
     const desc = score === 0 ? '还没通过第一关，再试一次' : GRADE_DESC[g.label];
-    const title = score >= MAX_LEN ? '🎉 通关！20 步全清' : tracker.newRecord ? '🏆 新纪录！' : '🔁 测试结束';
+    const title = score >= MAX_LEN ? '🎉 通关 20 步！' : tracker.newRecord ? '🏆 新纪录！' : '🔁 测试结束';
 
     modal(title, `
-      <div>完整复现的最长序列</div>
+      <div>复现的最长序列</div>
       <div class="final-score"><span class="big">${score}</span><span class="unit">步</span></div>
       <div class="result-grade ${g.colorClass}">${g.label} · ${desc}</div>
       ${tracker.summary()}
       ${statsHtml('本局统计', [
-        { label: '通过 / 总轮数', value: roundsCleared + ' / ' + rounds },
-        { label: '平均复现用时', value: avgInput },
-        { label: '最终棋盘', value: gridSize + '×' + gridSize },
+        { label: '通过 / 轮数', value: roundsCleared + ' / ' + rounds },
+        { label: '平均用时', value: avgInput },
+        { label: '棋盘', value: gridSize + '×' + gridSize },
         { label: '失误', value: strikes + ' / ' + MAX_STRIKES, cls: 'best' },
       ])}
       <div class="modal-actions">
@@ -228,7 +228,7 @@
     show('btnStart');
     setText('btnStart', '↻ 再来一局');
     hide('btnRestart');
-    tip('点击「再来一局」重新挑战');
+    tip('点「再来一局」再战');
   }
 
   /* ---------------- 开始 ---------------- */
@@ -265,7 +265,7 @@
         start();
       }
     });
-    tip('点击「开始测试」，挑战你的序列记忆');
+    tip('点「开始测试」，记住亮起的顺序');
   }
 
   global.restartSequence = start;

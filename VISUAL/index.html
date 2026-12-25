@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="视觉矩阵 —— 记住闪现的方块位置，任意顺序点回，挑战你的视空间记忆广度">
+  <meta name="description" content="视觉矩阵：记住闪现的方块位置，任意顺序点回。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E">
   <title>视觉矩阵 · 记忆力测试中心</title>
   <link rel="stylesheet" href="../css/base.css">
@@ -24,7 +24,7 @@
         <span class="hud-item hud-lives" id="hudLives" title="剩余机会" aria-label="剩余机会"></span>
       </div>
 
-      <div id="flowTip" class="flow-tip">点击「开始测试」，挑战你的视觉记忆</div>
+      <div id="flowTip" class="flow-tip">点「开始测试」，记住亮起的方块</div>
       <div id="visGrid" class="vis-grid" aria-label="视觉矩阵网格"></div>
       <div id="progressText" class="progress"></div>
       <div id="feedbackText" class="feedback-text"></div>
@@ -40,13 +40,13 @@
     <details id="ruleTip" class="rule-card">
       <summary>规则说明</summary>
       <div class="rule-body">
-        • <strong>玩法</strong>：若干方块在网格中短暂闪现后熄灭，凭记忆把<strong>所有位置</strong>点回来，顺序不限<br>
-        • <strong>递进</strong>：3 个方块起步，每通过一关 +1 个；网格从 3×3 逐步扩大到 6×6，闪现时间越来越短<br>
-        • <strong>生命</strong>：点到空白格扣一条命并揭示全部答案，同难度换新布局重来；三条命耗尽则测试结束<br>
-        • <strong>计分</strong>：成绩 = 完整通过的最大方块数<br>
+        • <strong>玩法</strong>：方块闪现后熄灭，凭记忆点回<strong>全部位置</strong>，顺序不限<br>
+        • <strong>递进</strong>：3 格起步，每过一关 +1；网格 3×3→6×6，闪现递减<br>
+        • <strong>失误</strong>：点到空格扣 1 命并揭示答案，3 命耗尽结束<br>
+        • <strong>计分</strong>：成绩 = 通过的最大方块数<br>
         • <strong>快捷键</strong>：<kbd>空格</kbd> 开始 / 再来一局 · <kbd>M</kbd> 静音 · <kbd>Esc</kbd> 关闭弹窗<br>
         • <strong>评价</strong>：≤4 <span class="text-gray">D</span> | ≤6 <span class="text-red">C</span> | ≤8 <span class="text-blue">B</span> | ≤10 <span class="text-purple">A</span> | ≤12 <span class="text-orange">S</span> | 13+ <span class="text-skyblue">S+</span><br>
-        <span class="grade-line">📚 范式对应 Human Benchmark 的 Visual Memory 与 Lumosity 的 Memory Matrix，测量视空间短时记忆广度。本测试是自我挑战与练习工具，<strong>不是智力测验，也不构成任何医学诊断</strong>；成绩会随睡眠、专注度波动，更适合和自己比。</span>
+        <span class="grade-line">📚 对应 Human Benchmark Visual Memory / Lumosity Memory Matrix。仅供自测练习，非智力测验，不构成医学诊断。</span>
       </div>
     </details>
   </div>
@@ -55,7 +55,7 @@
     <div class="modal-box">
       <div id="modalTitle" class="modal-title"></div>
       <div id="modalBody" class="modal-body"></div>
-      <button class="btn btn-primary" type="button" onclick="closeModal()">了解</button>
+      <button class="btn btn-primary" type="button" onclick="closeModal()">关闭</button>
     </div>
   </div>
 

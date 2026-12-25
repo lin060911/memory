@@ -30,14 +30,14 @@
     [Infinity, 'SSS', 'text-yellow'],
   ];
   const GRADE_DESC = {
-    'D': '热身起步，再来一次',
+    'D': '再试一次',
     'C': '初窥门径',
-    'B': '达到中文人群平均水平',
-    'A': '超出平均，优秀的言语工作记忆',
+    'B': '接近人群平均',
+    'A': '超出平均',
     'S': '优秀水平',
-    'S+': '顶尖表现，数字过目不忘',
-    'SS': '卓越水平，远超常人',
-    'SSS': '21 位以上，近乎照相机记忆',
+    'S+': '过目不忘',
+    'SS': '远非常人',
+    'SSS': '照相机记忆',
   };
 
   const tracker = createTracker('number', { format: v => v + ' 位' });
@@ -90,7 +90,7 @@
         cmp += `<span class="num-slot ${ok ? 'is-ok' : 'is-bad'}">${answer[i]}</span>`;
       }
       box.innerHTML = `<div class="num-slots">${cmp}</div>`
-        + `<div class="num-yours">你的输入：${typed || '（空）'}</div>`;
+        + `<div class="num-yours">你的输入：${typed || '空'}</div>`;
     }
   }
 
@@ -120,7 +120,7 @@
       sfx.flip();
       show('numPad');
       renderDisplay();
-      tip('输入刚才的数字串');
+      tip('输入刚才的数字');
       setText('progressText', `已输入 0 / ${digits}`);
     }, showMs);
   }
@@ -172,10 +172,10 @@
     updateHud();
     setText('progressText', '');
     if (strikes >= MAX_STRIKES) {
-      tip('三次失误，测试结束');
+      tip('失误 3 次，测试结束');
       later(gameOver, REVEAL_MS);
     } else {
-      tip(`输错了！还剩 ${MAX_STRIKES - strikes} 次机会，同位数新数字`);
+      tip(`输错了 · 还剩 ${MAX_STRIKES - strikes} 次机会`);
       later(newRound, REVEAL_MS);
     }
   }
@@ -191,12 +191,12 @@
     const desc = score === 0 ? '还没通过第一关，再试一次' : GRADE_DESC[g.label];
 
     modal(tracker.newRecord ? '🏆 新纪录！' : '🔢 测试结束', `
-      <div>完整通过的最大位数</div>
+      <div>通过的最大位数</div>
       <div class="final-score"><span class="big">${score}</span><span class="unit">位数字</span></div>
       <div class="result-grade ${g.colorClass}">${g.label} · ${desc}</div>
       ${tracker.summary()}
       ${statsHtml('本局统计', [
-        { label: '通过 / 总轮数', value: roundsCleared + ' / ' + rounds },
+        { label: '通过 / 轮数', value: roundsCleared + ' / ' + rounds },
         { label: '失误', value: strikes + ' / ' + MAX_STRIKES, cls: 'best' },
       ])}
       <div class="modal-actions">
@@ -207,7 +207,7 @@
     show('btnStart');
     setText('btnStart', '↻ 再来一局');
     hide('btnRestart');
-    tip('点击「再来一局」重新挑战');
+    tip('点「再来一局」再战');
   }
 
   /* ---------------- 开始 ---------------- */
@@ -270,7 +270,7 @@
         start();
       }
     });
-    tip('点击「开始测试」，挑战你的数字广度');
+    tip('点「开始测试」，记住闪现的数字');
   }
 
   global.restartNumber = start;

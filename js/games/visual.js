@@ -26,12 +26,12 @@
     [Infinity, 'S+', 'text-skyblue'],
   ];
   const GRADE_DESC = {
-    'D': '热身起步，再来一次',
+    'D': '再试一次',
     'C': '初窥门径',
     'B': '稳定发挥',
-    'A': '出色的视空间记忆',
+    'A': '表现出色',
     'S': '优秀水平',
-    'S+': '顶尖表现，一眼成图',
+    'S+': '一眼成图',
   };
 
   const tracker = createTracker('visual', { format: v => v + ' 格' });
@@ -103,7 +103,7 @@
     grid.classList.add('phase-memorize');
 
     const showMs = clamp(2400 - level * 120, 800, 2400);
-    tip('记住所有亮起的方块');
+    tip('记住亮起的方块');
     updateHud();
 
     // 闪现倒计时
@@ -120,7 +120,7 @@
       grid.classList.remove('phase-memorize');
       state = 'recall';
       sfx.flip();
-      tip('凭记忆点回全部方块（顺序不限）');
+      tip('点回全部方块 · 顺序不限');
       setText('progressText', `已点 0 / ${level}`);
     }, showMs);
   }
@@ -147,7 +147,7 @@
     sfx.win();
     grid.classList.add('is-clear');
     later(() => grid.classList.remove('is-clear'), 520);
-    tip(`通过！下一关 ${level + 1} 个方块`);
+    tip(`通过！下一关 ${level + 1} 个`);
     setText('progressText', '');
     level++;
     updateHud();
@@ -166,10 +166,10 @@
     updateHud();
     setText('progressText', '');
     if (strikes >= MAX_STRIKES) {
-      tip('三次失误，测试结束');
+      tip('失误 3 次，测试结束');
       later(gameOver, REVEAL_MS);
     } else {
-      tip(`点错了！还剩 ${MAX_STRIKES - strikes} 次机会，同难度新布局`);
+      tip(`点错了 · 还剩 ${MAX_STRIKES - strikes} 次机会`);
       later(newRound, REVEAL_MS);
     }
   }
@@ -185,13 +185,13 @@
     const desc = score === 0 ? '还没通过第一关，再试一次' : GRADE_DESC[g.label];
 
     modal(tracker.newRecord ? '🏆 新纪录！' : '🧩 测试结束', `
-      <div>完整通过的最大方块数</div>
+      <div>通过的最大方块数</div>
       <div class="final-score"><span class="big">${score}</span><span class="unit">格</span></div>
       <div class="result-grade ${g.colorClass}">${g.label} · ${desc}</div>
       ${tracker.summary()}
       ${statsHtml('本局统计', [
-        { label: '通过 / 总轮数', value: roundsCleared + ' / ' + rounds },
-        { label: '最终网格', value: gridSize + '×' + gridSize },
+        { label: '通过 / 轮数', value: roundsCleared + ' / ' + rounds },
+        { label: '网格', value: gridSize + '×' + gridSize },
         { label: '失误', value: strikes + ' / ' + MAX_STRIKES, cls: 'best' },
       ])}
       <div class="modal-actions">
@@ -202,7 +202,7 @@
     show('btnStart');
     setText('btnStart', '↻ 再来一局');
     hide('btnRestart');
-    tip('点击「再来一局」重新挑战');
+    tip('点「再来一局」再战');
   }
 
   /* ---------------- 开始 ---------------- */
@@ -237,7 +237,7 @@
         start();
       }
     });
-    tip('点击「开始测试」，挑战你的视觉记忆');
+    tip('点「开始测试」，记住亮起的方块');
   }
 
   global.restartVisual = start;

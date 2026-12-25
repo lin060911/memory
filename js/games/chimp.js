@@ -34,12 +34,12 @@
     [Infinity, 'S+', 'text-skyblue'],
   ];
   const GRADE_DESC = {
-    'D': '热身起步，再来一次',
+    'D': '再试一次',
     'C': '初窥门径',
     'B': '稳定发挥',
-    'A': '良好的视空间工作记忆',
+    'A': '表现出色',
     'S': '优秀水平',
-    'S+': '顶尖表现，比肩黑猩猩',
+    'S+': '比肩黑猩猩',
   };
 
   const tracker = createTracker('chimp', { lowerIsBetter: false, format: v => v + ' 个' });
@@ -125,7 +125,7 @@
     grid.classList.remove('phase-recall', 'is-clear');
     grid.classList.add('phase-memorize');
 
-    tip('限时记住所有数字的位置');
+    tip('记住数字和位置');
     updateHud();
 
     // 限时记忆倒计时；时间到自动隐藏全部数字 → 进入按序复现
@@ -143,7 +143,7 @@
       grid.classList.add('phase-recall');
       state = 'recall';
       sfx.flip();
-      tip(`数字已隐藏，从 1 开始按顺序点回（共 ${level} 个）`);
+      tip('数字已隐藏 · 从 1 起按序点回');
       updateProgress();
     }, total);
   }
@@ -194,7 +194,7 @@
     sfx.win();
     grid.classList.add('is-clear');
     const nextLevel = Math.min(level + 1, CELLS);
-    tip(`通过！下一关 ${nextLevel} 个数字 · 限时 ${(memMs(nextLevel) / 1000).toFixed(1)}s`);
+    tip(`通过！下一关 ${nextLevel} 个 · 限时 ${(memMs(nextLevel) / 1000).toFixed(1)}s`);
     setText('progressText', '');
     level = nextLevel;
     updateHud();
@@ -222,10 +222,10 @@
     updateHud();
     setText('progressText', '');
     if (strikes >= MAX_STRIKES) {
-      tip('三次失误，测试结束');
+      tip('失误 3 次，测试结束');
       timer = setTimeout(gameOver, REVEAL_MS);
     } else {
-      tip(`点错了！还剩 ${MAX_STRIKES - strikes} 次机会，同数字数换布局再来`);
+      tip(`点错了 · 还剩 ${MAX_STRIKES - strikes} 次机会`);
       timer = setTimeout(newRound, REVEAL_MS);
     }
   }
@@ -244,12 +244,12 @@
     const desc = score === 0 ? '还没通过第一关，再试一次' : GRADE_DESC[g.label];
 
     modal(tracker.newRecord ? '🏆 新纪录！' : '🐵 测试结束', `
-      <div>完整通过的最大数字个数</div>
-      <div class="final-score"><span class="big">${score}</span><span class="unit">个数字</span></div>
+      <div>通过的最大数字数</div>
+      <div class="final-score"><span class="big">${score}</span><span class="unit">个</span></div>
       <div class="result-grade ${g.colorClass}">${g.label} · ${desc}</div>
       ${tracker.summary()}
       ${statsHtml('本局统计', [
-        { label: '通过 / 总轮数', value: roundsCleared + ' / ' + rounds },
+        { label: '通过 / 轮数', value: roundsCleared + ' / ' + rounds },
         { label: '平均点击间隔', value: avgGap },
         { label: '失误', value: strikes + ' / ' + MAX_STRIKES, cls: 'best' },
       ])}
@@ -261,7 +261,7 @@
     show('btnStart');
     setText('btnStart', '↻ 再来一局');
     hide('btnRestart');
-    tip('点击「再来一局」重新挑战');
+    tip('点「再来一局」再战');
   }
 
   /* ---------------- 开始 / 重开 ---------------- */
@@ -295,7 +295,7 @@
         start();
       }
     });
-    tip('点击「开始测试」，限时记住数字并按序点回');
+    tip('点「开始测试」，限时记住数字位置');
   }
 
   global.restartChimp = start;

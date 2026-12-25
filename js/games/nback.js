@@ -32,12 +32,12 @@
     [Infinity, 'S+', 'text-skyblue'],
   ];
   const GRADE_DESC = {
-    'D': '还没通过 1-back，先熟悉节奏',
-    'C': '通过 1-back，入门工作记忆',
-    'B': '通过 2-back，超过多数人',
-    'A': '通过 3-back，出色的工作记忆',
-    'S': '通过 4-back，优秀水平',
-    'S+': '通关 5-back，顶尖表现',
+    'D': '1-back 未过，再练',
+    'C': '过 1-back，入门',
+    'B': '过 2-back，不错',
+    'A': '过 3-back，出色',
+    'S': '过 4-back，优秀',
+    'S+': '通关 5-back，顶尖',
   };
 
   const tracker = createTracker('nback', { format: v => v + '-back' });
@@ -188,13 +188,13 @@
       buzz(60);
       renderLives('hudLives', strikes, MAX_STRIKES);
       if (strikes >= MAX_STRIKES) {
-        tip(`正确率 ${accPct}% · 三次失利，测试结束`);
+        tip(`正确率 ${accPct}% · 失误 3 次，结束`);
         later(gameOver, 1200);
         return;
       }
-      tip(`正确率 ${accPct}% · 扣一命，重试 ${n}-back`);
+      tip(`正确率 ${accPct}% · 扣 1 命，再试 ${n}-back`);
     } else {
-      tip(`正确率 ${accPct}% · 保持 ${n}-back 再来一块`);
+      tip(`正确率 ${accPct}% · 保持 ${n}-back`);
     }
     later(startBlock, BETWEEN_MS);
   }
@@ -221,15 +221,15 @@
     const acc = scored ? Math.round((totalHits + totalCR) / scored * 100) + '%' : '—';
 
     modal(tracker.newRecord ? '🏆 新纪录！' : '⚙️ 测试结束', `
-      <div>通过的最高 N-back 难度</div>
+      <div>通过的最高难度</div>
       <div class="final-score"><span class="big">${score}</span><span class="unit">-back</span></div>
       <div class="result-grade ${g.colorClass}">${g.label} · ${GRADE_DESC[g.label]}</div>
       ${tracker.summary()}
       ${statsHtml('本局统计', [
-        { label: '总正确率', value: acc },
+        { label: '正确率', value: acc },
         { label: '命中 / 漏报', value: totalHits + ' / ' + totalMiss },
         { label: '误报', value: String(totalFA) },
-        { label: '完成块数', value: String(blocks) },
+        { label: '块数', value: String(blocks) },
       ])}
       <div class="modal-actions">
         <button class="btn btn-primary" type="button" onclick="restartNback()">↻ 再来一局</button>
@@ -240,7 +240,7 @@
     setText('btnStart', '↻ 再来一局');
     hide('btnRestart');
     hide('btnMatch');
-    tip('点击「再来一局」重新挑战');
+    tip('点「再来一局」再战');
   }
 
   /* ---------------- 开始 ---------------- */
@@ -279,7 +279,7 @@
         }
       }
     });
-    tip('点击「开始测试」，挑战你的工作记忆');
+    tip('点「开始测试」，判断与 N 步前是否相同');
   }
 
   global.restartNback = start;
